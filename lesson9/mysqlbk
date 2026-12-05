@@ -1,0 +1,1 @@
+5 * * * * root /opt/mysql_backup/mysql_backup.sh 
