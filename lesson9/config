@@ -1,0 +1,4 @@
+Host store
+Hostname 172.16.100.242
+IdentityFile ~/.ssh/backup-key
+IdentitiesOnly yes
