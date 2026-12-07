@@ -1,0 +1,38 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu2604v01"
+  config.ssh.connect_timeout = 120
+  config.ssh.private_key_path = "Z:/_root/vagrant/testvm/id_rsa"
+  config.vm.synced_folder ".", # путь на хосте (текущая директория)
+                       "/vagrant", # путь в гостевой VM
+                       type: "smb",
+                       smb_host: "192.168.1.141", # IP-адрес хоста
+                       smb_username: "yoda", # имя пользователя для аутентификации
+                       smb_password: "" # пароль
+	  
+  config.vm.define "www" do |srv|
+    srv.vm.hostname = "www"
+    srv.vm.network "public_network", bridge: "external"
+    srv.vm.provision "shell", path: "provision.sh", args: ["server"]
+    # Настройки провайдера 
+    srv.vm.provider "hyperv" do |h|
+	  h.mac = "00155D018D06"
+      h.memory = "1024"
+      h.cpus = 1
+    end
+  end
+                       
+  config.vm.define "client" do |clt|
+    clt.vm.hostname = "client"
+    clt.vm.network "public_network", bridge: "external"
+    clt.vm.provision "shell", path: "provision.sh", args: ["client"]
+#   Настройки провайдера 
+    clt.vm.provider "hyperv" do |h|
+	  h.mac = "00155D018D07"
+      h.memory = "1024"
+      h.cpus = 1
+    end
+  end					   
+end
