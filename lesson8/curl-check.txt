@@ -1,0 +1,86 @@
+Script started on 2026-12-07 13:29:18+00:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="240" LINES="63"]
+[?2004h]0;vagrant@client: ~[01;32mvagrant@client[00m:[01;34m~[00m$ curl http://www.myplace.local
+[?2004l<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<title>301 Moved Permanently</title>
+</head><body>
+<h1>Moved Permanently</h1>
+<p>The document has moved <a href="https://myplace.local/">here</a>.</p>
+<hr>
+<address>Apache/2.4.66 (Ubuntu) Server at www.myplace.local Port 80</address>
+</body></html>
+[?2004h]0;vagrant@client: ~[01;32mvagrant@client[00m:[01;34m~[00m$ curl http://www.myplace.local[1@-[1@I[1@ [C[C[C[C[1@s
+[?2004lHTTP/1.1 200 OK
+[1mDate[0m: Mon, 07 Dec 2026 13:29:35 GMT
+[1mServer[0m: Apache/2.4.66 (Ubuntu)
+[1mLast-Modified[0m: Sun, 06 Dec 2026 13:14:25 GMT
+[1mETag[0m: "29b0-661f6e371acec"
+[1mAccept-Ranges[0m: bytes
+[1mContent-Length[0m: 10672
+[1mVary[0m: Accept-Encoding
+[1mContent-Type[0m: text/html
+
+[?2004h]0;vagrant@client: ~[01;32mvagrant@client[00m:[01;34m~[00m$ curl -I https://www.myplace.local[1@-[1@v[1@ 
+[?2004l* Host www.myplace.local:443 was resolved.
+* IPv6: (none)
+* IPv4: 192.168.1.103
+*   Trying 192.168.1.103:443...
+* ALPN: curl offers h2,http/1.1
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+* SSL Trust Anchors:
+*   CAfile: /etc/ssl/certs/ca-certificates.crt
+*   CApath: /etc/ssl/certs
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / RSASSA-PSS
+* ALPN: server accepted http/1.1
+* Server certificate:
+*   subject: CN=myplace.local
+*   start date: Dec  6 13:14:48 2026 GMT
+*   expire date: Dec  6 13:14:48 2027 GMT
+*   issuer: CN=myplace.local
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+*   subjectAltName: "www.myplace.local" matches cert's "*.myplace.local"
+* SSL certificate verified via OpenSSL.
+* Established connection to www.myplace.local (192.168.1.103 port 443) from 192.168.1.104 port 43822 
+* using HTTP/1.x
+> HEAD / HTTP/1.1
+> Host: www.myplace.local
+> User-Agent: curl/8.18.0
+> Accept: */*
+> 
+* Request completely sent off
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+< HTTP/1.1 200 OK
+HTTP/1.1 200 OK
+< Date: Mon, 07 Dec 2026 13:29:51 GMT
+[1mDate[0m: Mon, 07 Dec 2026 13:29:51 GMT
+< Server: Apache/2.4.66 (Ubuntu)
+[1mServer[0m: Apache/2.4.66 (Ubuntu)
+< Last-Modified: Sun, 06 Dec 2026 13:14:25 GMT
+[1mLast-Modified[0m: Sun, 06 Dec 2026 13:14:25 GMT
+< ETag: "29b0-661f6e371acec"
+[1mETag[0m: "29b0-661f6e371acec"
+< Accept-Ranges: bytes
+[1mAccept-Ranges[0m: bytes
+< Content-Length: 10672
+[1mContent-Length[0m: 10672
+< Vary: Accept-Encoding
+[1mVary[0m: Accept-Encoding
+< Content-Type: text/html
+[1mContent-Type[0m: text/html
+< 
+
+* Connection #0 to host www.myplace.local:443 left intact
+[?2004h]0;vagrant@client: ~[01;32mvagrant@client[00m:[01;34m~[00m$ ^C[?2004l[?2004h[?2004l
+[?2004h]0;vagrant@client: ~[01;32mvagrant@client[00m:[01;34m~[00m$ [?2004l
+exit
+
+Script done on 2026-12-07 13:30:40+00:00 [COMMAND_EXIT_CODE="130"]
